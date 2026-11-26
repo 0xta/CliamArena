@@ -1,0 +1,23 @@
+# Foundry build artifacts & local broadcasts
+contracts/cache/
+contracts/out/
+contracts/broadcast/*/31337/
+contracts/broadcast/**/dry-run/
+contracts/.env
+
+# Next.js / Frontend dependencies & build outputs
+frontend/node_modules/
+frontend/.next/
+frontend/out/
+frontend/build/
+frontend/dist/
+frontend/.vercel/
+frontend/.env*
+!frontend/.env.example
+frontend/*.tsbuildinfo
+frontend/next-env.d.ts
+frontend/.yarn/install-state.gz
+
+# OS & editor files
+.DS_Store
+*.log

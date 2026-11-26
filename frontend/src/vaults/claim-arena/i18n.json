@@ -1,0 +1,29 @@
+{
+  "en": {
+    "title": "ClaimArena",
+    "subtitle": "BSC Testnet · 97",
+    "navLobby": "Lobby",
+    "navArena": "Arena",
+    "navForge": "Forge",
+    "connect": "Connect",
+    "switchNet": "Switch to BSC Testnet"
+  },
+  "zh": {
+    "title": "ClaimArena",
+    "subtitle": "BSC Testnet · 97",
+    "navLobby": "Lobby",
+    "navArena": "Arena",
+    "navForge": "Forge",
+    "connect": "Connect",
+    "switchNet": "Switch to BSC Testnet"
+  },
+  "ko": {
+    "title": "ClaimArena",
+    "subtitle": "BSC Testnet · 97",
+    "navLobby": "Lobby",
+    "navArena": "Arena",
+    "navForge": "Forge",
+    "connect": "Connect",
+    "switchNet": "Switch to BSC Testnet"
+  }
+}

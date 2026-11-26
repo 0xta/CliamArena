@@ -1,0 +1,147 @@
+{
+  "schemaVersion": 2,
+  "mode": "mini-app",
+  "appModel": "standalone",
+  "slug": "claim-arena",
+  "artifactId": "vaultui_claim-arena_01M8BEMYSTGSN1FS8MJT6DY0TZ",
+  "name": "ClaimArena",
+  "displayTitle": {
+    "en": "ClaimArena",
+    "zh": "ClaimArena 赏金竞技场"
+  },
+  "match": {
+    "bindings": []
+  },
+  "i18n": [
+    "en",
+    "zh",
+    "ko"
+  ],
+  "endpoints": [
+    "https://verifyx.taxed.fun/prove"
+  ],
+  "walletChains": [
+    97
+  ],
+  "walletContracts": [
+    {
+      "id": "portal",
+      "chainId": 97,
+      "address": "0x000042108465206185A077Edc3F3fd2b49060000",
+      "maxValueWei": "1000000000000000000",
+      "allow": [
+        "function newLauncher(address launcherFactory, bytes data) payable returns (address)"
+      ],
+      "read": [
+        "function SALT_LOCK_FEE() view returns (uint256)"
+      ]
+    },
+    {
+      "id": "factory",
+      "chainId": 97,
+      "address": "0xCaA2e00000000000000000000000000000000001",
+      "allow": [
+        "function relayCreatorClaim(address launcher, address recipient, (uint128 tweetId, string xHandle, uint128 xId, string substring) proof, bytes signature)",
+        "function relayShillClaim(address launcher, address recipient, (uint128 tweetId, string xHandle, uint128 xId, string substring) proof, bytes signature)"
+      ],
+      "read": [
+        "function launchersCount() view returns (uint256)",
+        "function launcherAt(uint256 index) view returns (address)",
+        "function getLaunchers(uint256 offset, uint256 limit) view returns (address[])",
+        "function vaultOf(address launcher) view returns (address)",
+        "function tokenOf(address launcher) view returns (address)",
+        "function pairedVaultFactory() view returns (address)"
+      ],
+      "resolvedContracts": [
+        {
+          "id": "arena-launcher",
+          "resolver": "function launcherAt(uint256 index) view returns (address)",
+          "maxValueWei": "10000000000000000000",
+          "allow": [
+            "function contribute() payable",
+            "function refund()",
+            "function claim()"
+          ],
+          "read": [
+            "function name() view returns (string)",
+            "function symbol() view returns (string)",
+            "function targetXHandle() view returns (string)",
+            "function targetRaise() view returns (uint256)",
+            "function raised() view returns (uint256)",
+            "function saleDeadline() view returns (uint256)",
+            "function claimDuration() view returns (uint256)",
+            "function taxRateBps() view returns (uint16)",
+            "function launchFeeBps() view returns (uint16)",
+            "function launched() view returns (bool)",
+            "function token() view returns (address)",
+            "function pool() view returns (address)",
+            "function vault() view returns (address)",
+            "function contributorsCount() view returns (uint256)",
+            "function contributions(address account) view returns (uint256)",
+            "function claimableTokens(address account) view returns (uint256)",
+            "function getContributors(uint256 offset, uint256 limit) view returns (address[], uint256[])"
+          ]
+        },
+        {
+          "id": "arena-vault",
+          "resolver": "function vaultOf(address launcher) view returns (address)",
+          "allow": [
+            "function sync()",
+            "function convertTaxToStable()",
+            "function convertLootToWbnb()",
+            "function flushLootDividends()",
+            "function expireIfDeadlinePassed()"
+          ],
+          "read": [
+            "function vaultStatus() view returns (uint8)",
+            "function creatorClaimDeadline() view returns (uint256)",
+            "function creatorEscrowUsd() view returns (uint256)",
+            "function shillPoolUsd() view returns (uint256)",
+            "function platformTotalUsd() view returns (uint256)",
+            "function lootPendingStableUsd() view returns (uint256)",
+            "function lootWbnbReady() view returns (uint256)",
+            "function totalLootDividendsFlushed() view returns (uint256)",
+            "function totalNativeRecognized() view returns (uint256)",
+            "function dockReserveBalance() view returns (uint256)",
+            "function shillRewardUsd() view returns (uint256)",
+            "function shillRecordsCount() view returns (uint256)",
+            "function expectedCreatorSubstring(address claimer) view returns (string)",
+            "function expectedShillSubstring(address claimer) view returns (string)",
+            "function getShillRecords(uint256 offset, uint256 limit) view returns ((address claimer, string xHandle, uint256 amountUsd, uint64 timestamp)[])"
+          ]
+        },
+        {
+          "id": "arena-token",
+          "resolver": "function tokenOf(address launcher) view returns (address)",
+          "approvalSpenders": [
+            "0x0000A8B6741441BB4Ba0DFE313a2bc7b2Cf10000"
+          ],
+          "maxApprovalWei": "1000000000000000000000000",
+          "allow": [
+            "function approve(address spender, uint256 amount) returns (bool)"
+          ],
+          "read": [
+            "function balanceOf(address account) view returns (uint256)",
+            "function allowance(address owner, address spender) view returns (uint256)"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "locker",
+      "chainId": 97,
+      "address": "0x0000A8B6741441BB4Ba0DFE313a2bc7b2Cf10000",
+      "maxValueWei": "100000000000000000",
+      "allow": [
+        "function lock((address taxToken, address beneficiary, uint256 amount, (uint64 tgeDate, uint16 tgeBps, uint64 cycle, uint16 cycleBps) schedule) params) payable returns (uint256)",
+        "function collect(uint256 lockId) returns (uint256, uint256)",
+        "function claim(uint256 lockId)"
+      ],
+      "read": [
+        "function pendingDividend(uint256 lockId) view returns (uint256)",
+        "function locksLength() view returns (uint256)",
+        "function getLock(uint256 lockId) view returns ((address taxToken, address beneficiary, uint256 locked, uint256 claimed, uint256 shares, uint256 rewardDebt, uint16 dividendBps, bool fromCustomFee, (uint64 tgeDate, uint16 tgeBps, uint64 cycle, uint16 cycleBps) schedule))"
+      ]
+    }
+  ]
+}
