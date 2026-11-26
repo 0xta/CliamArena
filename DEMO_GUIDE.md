@@ -83,7 +83,9 @@ Record the printed addresses from the terminal output:
 
 ### Step 5 — Connect Frontend to Deployed Addresses
 
-Update the two files below with your real BSC Testnet addresses:
+*(Already pre-configured for the live ClaimArena BSC Testnet deployment: `ClaimArenaLauncherFactory` = `0x4D36b8dE300B51f95fD92f651A75D7bd4c3aa883`, `ClaimArenaVaultFactory` = `0x6Cd702De53A68E63f14e083d980CC32A15F82295`, plus verified live demo token `CALIVE` at `0xEd061b773d779D7d04e0f97b4c6140DA24627777`.)*
+
+If you deploy a fresh copy, update the two files below with your new BSC Testnet addresses:
 1. `frontend/src/vaults/claim-arena/VaultABI.ts`
    * Replace `CLAIM_ARENA_FACTORY_ADDRESS` with your `ClaimArenaLauncherFactory` address.
    * Replace `CLAIM_ARENA_VAULT_FACTORY_ADDRESS` with your `ClaimArenaVaultFactory` address.

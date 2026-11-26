@@ -85,6 +85,19 @@ GuildLaunch/
 
 ---
 
+## Live BSC Testnet (Chain ID `97`) Deployment
+
+| Component | Address / Transaction Hash |
+| :--- | :--- |
+| `ClaimArenaVaultFactory` | `0x6Cd702De53A68E63f14e083d980CC32A15F82295` ([Tx](https://testnet.bscscan.com/tx/0x891641f1f3512b86707270fb146ac2549c6a2b849deac71a0c164556a591fbdb)) |
+| `ClaimArenaLauncherFactory` (`multiplier = 100`) | `0x4D36b8dE300B51f95fD92f651A75D7bd4c3aa883` ([Tx](https://testnet.bscscan.com/tx/0x0bf28289a4ec7ebf12d9e50a83b81565111dcf641a1c84eb863f43454d897994)) |
+| Live Demo `ClaimArenaLauncher` (`CALIVE` / `@cz_demo`) | `0x11E1eC23A010C23A0656Ba9feafB01Fa58BD9358` ([newLauncher Tx](https://testnet.bscscan.com/tx/0xb313d64f9d0297e28a2e11b8bdd3f406848a9ed85a11007830327b5c8bb45700)) |
+| Live Launched Token (`CALIVE`, `...7777` suffix) | `0xEd061b773d779D7d04e0f97b4c6140DA24627777` ([contribute + launch Tx](https://testnet.bscscan.com/tx/0x8f3130d478e680c323b72f0b2172bbc8584c18d6af0f4bc143b1dbd41b2447ee)) |
+| Live V2 DEX Pool (Burned LP) | `0x9c3e24C792237Ebf091dD3b946EF880558dA3D24` |
+| Live `ClaimArenaVault` (Trigger scheduled + `150,000 CALIVE` in Token Dock) | `0x24BD03d89d12E7F156dCCf89108B3Ad076da0ac9` ([claim Tx](https://testnet.bscscan.com/tx/0xd2073084b1d344bfdeb606390cdda326b5d2c168b3071c12ac4b5d843a14b322)) |
+
+---
+
 ## BSC Testnet (Chain ID `97`) Infrastructure Addresses
 
 | Component | Address |
@@ -125,7 +138,7 @@ forge script script/DeployClaimArena.s.sol:DeployClaimArena \
   --private-key $DEPLOYER_PRIVATE_KEY --broadcast --verify
 ```
 
-> **Note:** Enable the deployed `ClaimArenaLauncherFactory` and `ClaimArenaVaultFactory` on the BSC Testnet Portal via the FLAP Track team (`setLauncherFactoryMultiplier` / `setVaultFactoryMultiplier`), then update `CLAIM_ARENA_FACTORY_ADDRESS` and `CLAIM_ARENA_VAULT_FACTORY_ADDRESS` in `frontend/src/vaults/claim-arena/VaultABI.ts` and `frontend/src/vaults/claim-arena/manifest.json`.
+> **Note:** Our deployed BSC Testnet factories (`ClaimArenaLauncherFactory`: `0x4D36b8dE300B51f95fD92f651A75D7bd4c3aa883` and `ClaimArenaVaultFactory`: `0x6Cd702De53A68E63f14e083d980CC32A15F82295`) are already wired into `frontend/src/vaults/claim-arena/VaultABI.ts` and `frontend/src/vaults/claim-arena/manifest.json`. If you re-deploy your own factories, enable them via the FLAP Track team (`setLauncherFactoryMultiplier` / `setVaultFactoryMultiplier`) and update those two files.
 
 ### 3. Run & Verify Frontend (`frontend/`)
 

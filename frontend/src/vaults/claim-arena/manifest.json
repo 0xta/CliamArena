@@ -39,7 +39,7 @@
     {
       "id": "factory",
       "chainId": 97,
-      "address": "0xCaA2e00000000000000000000000000000000001",
+      "address": "0x4D36b8dE300B51f95fD92f651A75D7bd4c3aa883",
       "allow": [
         "function relayCreatorClaim(address launcher, address recipient, (uint128 tweetId, string xHandle, uint128 xId, string substring) proof, bytes signature)",
         "function relayShillClaim(address launcher, address recipient, (uint128 tweetId, string xHandle, uint128 xId, string substring) proof, bytes signature)"

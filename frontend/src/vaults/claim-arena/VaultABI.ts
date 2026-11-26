@@ -8,9 +8,9 @@ export const X_VERIFIER_ENDPOINT = "https://verifyx.taxed.fun/prove?chain_id=97"
 // Deployed ClaimArenaLauncherFactory & ClaimArenaVaultFactory on BSC Testnet (97).
 // Update after running DeployClaimArena.s.sol on BSC Testnet.
 export const CLAIM_ARENA_FACTORY_ADDRESS =
-  "0xCaA2e00000000000000000000000000000000001" as const;
+  "0x4D36b8dE300B51f95fD92f651A75D7bd4c3aa883" as const;
 export const CLAIM_ARENA_VAULT_FACTORY_ADDRESS =
-  "0xCaA2e00000000000000000000000000000000002" as const;
+  "0x6Cd702De53A68E63f14e083d980CC32A15F82295" as const;
 
 export const PortalABI = [
   {
