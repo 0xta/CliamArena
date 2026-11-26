@@ -89,6 +89,7 @@ GuildLaunch/
 
 | Component | Address / Transaction Hash |
 | :--- | :--- |
+| **Live Frontend UI (Cloudflare Workers)** | **https://claim-arena.thaispamarket.workers.dev/claim-arena** |
 | `ClaimArenaVaultFactory` | `0x6Cd702De53A68E63f14e083d980CC32A15F82295` ([Tx](https://testnet.bscscan.com/tx/0x891641f1f3512b86707270fb146ac2549c6a2b849deac71a0c164556a591fbdb)) |
 | `ClaimArenaLauncherFactory` (`multiplier = 100`) | `0x4D36b8dE300B51f95fD92f651A75D7bd4c3aa883` ([Tx](https://testnet.bscscan.com/tx/0x0bf28289a4ec7ebf12d9e50a83b81565111dcf641a1c84eb863f43454d897994)) |
 | Live Demo `ClaimArenaLauncher` (`CALIVE` / `@cz_demo`) | `0x11E1eC23A010C23A0656Ba9feafB01Fa58BD9358` ([newLauncher Tx](https://testnet.bscscan.com/tx/0xb313d64f9d0297e28a2e11b8bdd3f406848a9ed85a11007830327b5c8bb45700)) |
