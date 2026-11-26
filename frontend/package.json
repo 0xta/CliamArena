@@ -70,7 +70,11 @@
     "test:ipfs-content": "node --test src/sdk/ipfsText.test.mjs scripts/ipfs-content-policy.test.mjs scripts/ipfs-content-checker.test.mjs && node scripts/test-ipfs-content-browser.mjs",
     "test:preview-process": "node --test scripts/preview-process.test.mjs",
     "test:launch-config:browser": "node --test scripts/launch-config-e2e.browser.test.mjs",
-    "runtime:package:routing": "node scripts/runtime-routing-command.mjs"
+    "runtime:package:routing": "node scripts/runtime-routing-command.mjs",
+    "dev:vinext": "vite dev --port 3001",
+    "build:vinext": "vite build",
+    "start:vinext": "vite preview",
+    "deploy:vinext": "vinext-cloudflare deploy"
   },
   "dependencies": {
     "@radix-ui/react-slot": "^1.2.3",
@@ -79,6 +83,7 @@
     "@react-three/fiber": "9.7.0",
     "@react-three/postprocessing": "3.0.4",
     "@tanstack/react-query": "^5.37.1",
+    "@vinext/cloudflare": "^1.4.0",
     "archiver": "^7.0.1",
     "class-variance-authority": "^0.7.1",
     "clsx": "^2.1.1",
@@ -86,12 +91,14 @@
     "lucide-react": "^0.546.0",
     "mpegts.js": "1.8.2",
     "next": "15.5.28",
-    "react": "19.2.8",
-    "react-dom": "19.2.8",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "react-server-dom-webpack": "^19.3.1",
     "tailwind-merge": "^2.6.0",
     "tailwindcss-animate": "^1.0.7",
     "three": "0.185.1",
     "viem": "^2.39.3",
+    "vinext": "^1.4.6",
     "wagmi": "^2.12.14"
   },
   "resolutions": {
@@ -99,16 +106,22 @@
     "qr": "0.5.1"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^2.0.0-rc.5",
     "@playwright/test": "^1.60.0",
     "@types/node": "^20.19.25",
     "@types/react": "19.2.18",
     "@types/react-dom": "19.2.4",
+    "@vitejs/plugin-react": "^6.3.0",
+    "@vitejs/plugin-rsc": "^0.5.39",
     "autoprefixer": "^10.4.22",
+    "cf": "^1.0.0-rc.6",
     "eslint": "^8.57.1",
     "eslint-config-next": "15.5.28",
     "postcss": "^8.5.6",
     "tailwindcss": "^3.4.18",
     "tsup": "^8.5.0",
-    "typescript": "^5.9.3"
-  }
+    "typescript": "^5.9.3",
+    "vite": "8.3.0"
+  },
+  "type": "module"
 }

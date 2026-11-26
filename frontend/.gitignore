@@ -55,3 +55,5 @@ task.md
 
 # generated AI context packs
 /vault-ai-context.md
+.vinext/
+.cloudflare/
